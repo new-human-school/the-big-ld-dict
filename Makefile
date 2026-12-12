@@ -2,11 +2,11 @@
 
 PREFIX ?= $(HOME)/.global
 prefix := $(DESTDIR)$(PREFIX)
-SUDOCODE_REMOTE ?= https://github.com/thedynamiclinker/the-book-of-users.git
+SUDOCODE_REMOTE ?= https://github.com/the-book-of-us/sudocode-user.git
 DICT_SOURCE ?= $(firstword $(wildcard \
-	../the-book-of-users/usr/share/dict \
-	../../thedynamiclinker/the-book-of-users/usr/share/dict \
-	../../logos-demos/sudocode/mnt/user/usr/share/dict))
+	../sudocode-user/usr/share/dict \
+	../../the-book-of-us/sudocode-user/usr/share/dict \
+	../../the-book-of-us/sudocode/mnt/user/usr/share/dict))
 OPEN ?= xdg-open
 PYTHON ?= python3
 PANDOC ?= pandoc
@@ -53,7 +53,7 @@ build: manuscript
 	$(LATEXMK) -lualatex -interaction=nonstopmode -halt-on-error -outdir=build dictionary.tex
 
 src/logos-demos/bin/book-release:
-	git clone --depth=1 --branch master https://github.com/logos-demos/logos-demos.git src/logos-demos
+	git clone --depth=1 --branch master https://github.com/thedynamiclinker/logos-demos.git src/logos-demos
 
 publish: build $(BOOK_RELEASE) $(if $(filter-out 0,$(PUBLISH_EBOOK)),ebook)
 	"$(BOOK_RELEASE)" vectorize "$(PDF)" build/publish/dictionary.pdf
