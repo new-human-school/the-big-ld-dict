@@ -68,6 +68,10 @@ pdf: build
 
 open open-pdf: pdf
 
+.PHONY: db
+db:
+	@printf '%s\n' '{"version":1,"kind":"pdf","path":"$(PDF)","target":"build","title":"The Big LD Dict","notes":"# The Big LD Dict\n\nThe combined dictionary. The source entries live in the Users vault at `usr/share/dict/`. This repository assembles their print edition. Run `make build` to refresh the PDF."}'
+
 books ebooks check dict:
 	@set -e; for edition in $(EDITIONS); do \
 		$(MAKE) -C "books/$$edition" $(edition_target_$@); \
